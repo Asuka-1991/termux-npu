@@ -1,0 +1,56 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.termux.npu'
+    compileSdk 34
+    ndkVersion '26.1.10909125'
+
+    defaultConfig {
+        applicationId 'com.termux.npu'
+        minSdkVersion 24
+        // Termux-family apps pin targetSdk 28 (W^X exec on data dirs)
+        targetSdkVersion 28
+        versionCode 5
+        versionName '0.5.0'
+        ndk { abiFilters 'arm64-v8a' }
+        externalNativeBuild { cmake { arguments '-DANDROID_STL=c++_shared' } }
+    }
+
+    externalNativeBuild {
+        cmake { path 'src/main/cpp/CMakeLists.txt' }
+    }
+
+    packaging {
+        jniLibs {
+            // keep our jniLibs copy (Termux's newer libc++_shared.so, which
+            // libMNN.so from MNN 3.6.2 needs) over the NDK one
+            pickFirsts += ['**/libc++_shared.so']
+        }
+    }
+
+    signingConfigs {
+        // Termux-family requirement: same signing key as the installed
+        // Termux app (sharedUserId="com.termux").  Point TERMUX_SIGNING_PROPS
+        // at a properties file with storeFile/storePassword/keyAlias/keyPassword
+        // matching the Termux build key.  Falls back to debug for local tests.
+        if (project.hasProperty('termuxKeystore')) {
+            termux {
+                storeFile file(project.property('termuxKeystore'))
+                storePassword project.findProperty('termuxStorePassword') ?: ''
+                keyAlias project.findProperty('termuxKeyAlias') ?: ''
+                keyPassword project.findProperty('termuxKeyPassword') ?: ''
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+        debug {
+            if (project.hasProperty('termuxKeystore')) {
+                signingConfig signingConfigs.termux
+            }
+        }
+    }
+}

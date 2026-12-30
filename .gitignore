@@ -1,0 +1,40 @@
+# Gradle / Android
+*.apk
+!docs/images/**
+.gradle/
+build/
+app/build/
+app/.cxx/
+local.properties
+*.keystore
+!debug.keystore
+
+# Model / binary artifacts (fetch or build locally, never commit)
+*.tgz
+*.tar.gz
+*.tar
+*.raw
+esrgan.mnn
+*.onnx
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+Thumbs.db
+.DS_Store
+*.log
+*.png
+!docs/images/*.png
+!server/app/src/main/res/mipmap-*/**.png
+!server/app/src/main/res/drawable-nodpi/*.png
+
+# Third-party trees fetched for reference only
+qnn_ref/
+mnn_pack/
+extracted/
+hexmodel_dl/
+llm_model/
+pocketorca_files/
+qnn_test/

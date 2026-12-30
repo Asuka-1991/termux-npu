@@ -1,0 +1,35 @@
+#!/bin/bash
+# 
+# Copyright 2026 Termux NPU contributors
+# 
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+# 
+# http://www.apache.org/licenses/LICENSE-2.0
+# 
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# 
+set -e
+NDK=$HOME/ndk_extract/android-ndk-r26b
+cd ~/MNN-src
+cmake -S . -B build_android_hex \
+  -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake \
+  -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-24 \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_C_FLAGS="-march=armv8-a+crypto" \
+  -DCMAKE_CXX_FLAGS="-march=armv8-a+crypto" \
+  -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-z,max-page-size=16384" \
+  -DMNN_BUILD_SHARED_LIBS=ON -DMNN_SEP_BUILD=ON -DMNN_HEXAGON=ON \
+  -DMNN_OPENCL=OFF -DMNN_VULKAN=OFF -DMNN_OPENGL=OFF -DMNN_NNAPI=OFF \
+  -DMNN_QNN=OFF -DMNN_RKNN=OFF -DMNN_CANN=OFF -DMNN_NEUROPILOT=OFF \
+  -DMNN_COREML=OFF \
+  -DMNN_BUILD_TOOLS=OFF -DMNN_BUILD_DEMO=OFF -DMNN_BUILD_CONVERTER=OFF \
+  -DMNN_BUILD_QUANTOOLS=OFF > ~/mnn_cmake2.log 2>&1
+echo "cmake rc=$?"
+nohup cmake --build build_android_hex -j4 > ~/mnn_build2.log 2>&1 &
+echo "build_pid=$!"

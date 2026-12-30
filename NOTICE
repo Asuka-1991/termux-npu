@@ -1,0 +1,62 @@
+Termux NPU
+Copyright 2026 Termux NPU contributors
+
+This product includes software developed as part of the Termux NPU
+project (https://github.com/termux/termux-api used as the design
+reference for the App-forwards-hardware-to-Termux model).
+
+================================================================================
+Third-party components and their licenses
+================================================================================
+
+This application bundles the following third-party components. Each
+component remains under its own original license; the Apache License 2.0
+that covers this project's own code does not change any component's
+license terms.
+
+1. MNN (Alibaba MNN, MNN-LLM)
+   - Files: lib/arm64-v8a/libMNN.so, libMNN_Express.so, libllm.so,
+     libMNN_htpops.so; assets/libMNN_htpops_skel.so,
+     libMNN_htpops_skelV79.so; headers under cpp/mnn/include
+   - Version used: 3.6.2 (custom build with Hexagon backend)
+   - Copyright: The MNN Authors
+   - License: Apache License 2.0
+   - https://github.com/alibaba/MNN
+
+2. Qualcomm AI Engine Direct (QAIRT / QNN)
+   - Files: libQnnHtp.so, libQnnSystem.so, libQnnHtpV79Stub.so,
+     assets/libQnnHtpV79Skel.so; headers under cpp/qnn/include
+   - Version used: 2.52.0.261104 (Qualcomm AI Runtime Community)
+   - Copyright: Qualcomm Technologies, Inc. and/or its subsidiaries
+   - License: Qualcomm Software Center download terms. The QAIRT runtime
+     binaries are distributed here unmodified, as downloaded from the
+     official Qualcomm Software Center. Redistribution may be restricted;
+     consult Qualcomm's license before redistribution.
+   - https://www.qualcomm.com/developer/software/qualcomm-ai-engine-direct-sdk
+
+3. Android NDK runtime
+   - Files: libc++_shared.so (from Termux, overriding the NDK copy)
+   - Copyright: The Android Open Source Project
+   - License: Apache License 2.0 / BSD-style (LLVM libc++)
+   - https://developer.android.com/ndk
+
+================================================================================
+Design references (not redistributed)
+================================================================================
+
+- Termux:API (https://github.com/termux/termux-api): the
+  "Android app forwards hardware capability to Termux over IPC" model.
+- MNN Hexagon / htp-ops-lib examples in the MNN source tree.
+- Model-To-NPU (https://github.com/VitalikDen0/Model-To-NPU) and
+  Rin-NPU-Agent (https://github.com/reimurin/Rin-NPU-Agent): documented
+  approaches for SDXL-on-HTP; not bundled, and their runtime is licensed
+  PolyForm Noncommercial 1.0.0 — do not copy code from them into this
+  Apache-2.0 project.
+
+================================================================================
+Project code
+================================================================================
+
+All project-specific code (server, Termux client, build scripts,
+documentation) is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full text.
