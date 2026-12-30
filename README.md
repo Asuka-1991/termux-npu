@@ -85,16 +85,20 @@ Termux 自身**无法直接访问 NPU**，原因有三层：
 
 ### 2. 安装 Termux 客户端
 
-Termux 侧只需要客户端工具（几 KB，无推理框架）：
+Termux 侧只需要客户端工具（几 KB，无推理框架）。用 **稀疏克隆** 只拉取
+`termux/` 和共享协议头 `shared/`，不会下载 Android 服务端（`server/`）和
+其它开发文件：
 
 ```bash
-pkg install git
-git clone https://github.com/Asuka-1991/termux-npu.git
-cd termux-npu/termux
+pkg install git clang cmake
+git clone --depth 1 --filter=blob:none --sparse \
+  https://github.com/Asuka-1991/termux-npu.git
+cd termux-npu
+git sparse-checkout set termux shared
+cd termux
 ./build.sh          # 编译并安装 termux-npu CLI 到 $PREFIX/bin
 ```
 
-需要 Termux 已安装 `clang`（`pkg install clang`，build.sh 会自动装齐其余依赖）。
 客户端在设备上本地编译，几秒钟即可完成；不依赖任何第三方库。
 
 > 也可以只用 Python 客户端（`termux/python/npu_rpc.py`），无需编译——见下文。
@@ -182,7 +186,7 @@ docs/             架构、协议、性能分析、构建记录
 ### 客户端从源码编译（可选）
 
 ```bash
-cd termux-npu/termux
+cd termux-npu/termux    # 完整仓库或上面的稀疏克隆均可
 cmake -B build . && cmake --build build && cmake --install build
 ```
 

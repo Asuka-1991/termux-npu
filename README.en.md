@@ -100,16 +100,20 @@ Grab the latest `app-debug.apk` from the
 ### 2. Install the Termux client
 
 The Termux side only needs the client tools (a few KB, no inference
-framework):
+framework). Use a **sparse clone** to fetch only `termux/` and the shared
+protocol header `shared/` — the Android server (`server/`) and other
+development files are not downloaded:
 
 ```bash
-pkg install git
-git clone https://github.com/Asuka-1991/termux-npu.git
-cd termux-npu/termux
+pkg install git clang cmake
+git clone --depth 1 --filter=blob:none --sparse \
+  https://github.com/Asuka-1991/termux-npu.git
+cd termux-npu
+git sparse-checkout set termux shared
+cd termux
 ./build.sh          # builds and installs the termux-npu CLI to $PREFIX/bin
 ```
 
-Termux needs `clang` (`pkg install clang`); `build.sh` installs the rest.
 The client compiles on-device in seconds and has no third-party
 dependencies.
 
@@ -202,7 +206,7 @@ docs/             architecture, protocol, performance, build notes
 ### Building the client from source (optional)
 
 ```bash
-cd termux-npu/termux
+cd termux-npu/termux    # full repo or the sparse clone above
 cmake -B build . && cmake --build build && cmake --install build
 ```
 
