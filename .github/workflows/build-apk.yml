@@ -36,6 +36,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Make gradlew executable
+        run: chmod +x server/gradlew
+
       - name: Build debug APK
         working-directory: server
         run: ./gradlew assembleDebug --no-daemon --stacktrace
